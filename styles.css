@@ -9,7 +9,7 @@
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  background: #eea700;
+  background: #ff00d0;
   color: #000000;
   font-synthesis: none;
 }
@@ -47,19 +47,23 @@ button {
   width: min(100%, 680px);
   min-height: 100svh;
   margin: auto;
-  padding: calc(22px + env(safe-area-inset-top)) 12px
-    calc(22px + env(safe-area-inset-bottom));
+  padding: calc(0px + env(safe-area-inset-top)) 12px
+    calc(0px + env(safe-area-inset-bottom));
 }
 
 .section-heading {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+}
+
+.section-heading > div {
+  width: 100%;
 }
 
 .eyebrow {
   margin: 0 0 4px;
-  color: #000000;
+  color: #ffffff;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.24em;
@@ -70,7 +74,8 @@ h1,
 h2 {
   margin: 0;
   font-weight: 500;
-  letter-spacing: -0.04em;
+  text-align: center;
+  width: 100%;
 }
 h1 {
   font-size: 32px;
@@ -81,6 +86,7 @@ h1 span {
 }
 h2 {
   font-size: 20px;
+  width: 100%;
 }
 
 .tuner-card {
@@ -105,15 +111,15 @@ h2 {
 }
 .ticks i {
   width: 2px;
-  height: 20px;
+  height: 24px;
   background: rgb(0, 0, 0);
 }
 .ticks i:nth-child(5n + 1) {
-  height: 32px;
+  height: 40px;
   background: rgb(0, 0, 0);
 }
 .ticks i.center {
-  height: 31px;
+  height: 40px;
   width: 2px;
   background: #000000;
 }
@@ -171,12 +177,17 @@ h2 {
   text-transform: uppercase;
 }
 .note-row {
-  display: flex;
-  min-height: 100px;
-  align-items: center;
-  justify-content: center;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(100%, 680px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 .note-row strong {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
   font-family: Helvetica, Arial, sans-serif;
   font-size: 70vw;
   font-weight: 500;
@@ -185,15 +196,19 @@ h2 {
   text-align: center;
 }
 .accidental {
+  position: absolute;
+  top: 0;
+  right: calc(50% + 0.5em);
   width: 25px;
-  align-self: flex-start;
   padding-top: 27px;
   color: #d9b87e;
   font-size: 28px;
 }
 .octave {
+  position: absolute;
+  right: calc(50% - 0.8em);
+  bottom: 0;
   width: 25px;
-  align-self: flex-end;
   padding-bottom: 14px;
   font-size: 16px;
 }
@@ -243,6 +258,8 @@ h2 {
 .courses {
   width: 100%;
   margin-top: auto;
+  text-align: center;
+  width: 100%;
 }
 .section-heading > span {
   color: black;
@@ -259,7 +276,7 @@ h2 {
   padding: 13px 2px 11px;
   color: rgb(0, 0, 0);
   border-radius: 14px;
-  text-align: left;
+  text-align: center;
   transition: 0.2s ease;
 }
 .course strong {
